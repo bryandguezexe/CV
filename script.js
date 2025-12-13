@@ -1,17 +1,12 @@
-// Esperar a que TODO esté cargado
+
 window.addEventListener('load', function() {
     console.log('✅ Página cargada completamente');
 
-    // ===========================================
-    // NAVEGACIÓN
-    // ===========================================
-    
     const navbar = document.querySelector('.navbar');
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    // Navbar scroll effect
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             navbar.classList.add('scrolled');
@@ -20,14 +15,12 @@ window.addEventListener('load', function() {
         }
     });
 
-    // Mobile menu toggle
     if (menuToggle && navMenu) {
         menuToggle.addEventListener('click', () => {
             menuToggle.classList.toggle('active');
             navMenu.classList.toggle('active');
         });
 
-        // Cerrar menú al hacer click en un link
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 menuToggle.classList.remove('active');
@@ -36,7 +29,6 @@ window.addEventListener('load', function() {
         });
     }
 
-    // Active link on scroll
     const sections = document.querySelectorAll('.section, .hero-section');
     
     window.addEventListener('scroll', () => {
@@ -56,8 +48,7 @@ window.addEventListener('load', function() {
             }
         });
     });
-
-    // Smooth scroll
+    
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
@@ -73,10 +64,6 @@ window.addEventListener('load', function() {
         });
     });
 
-    // ===========================================
-    // ANIMACIONES DE SECCIONES
-    // ===========================================
-    
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -98,7 +85,6 @@ window.addEventListener('load', function() {
         sectionObserver.observe(section);
     });
 
-    // Timeline animation
     const timelineObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -116,7 +102,6 @@ window.addEventListener('load', function() {
         timelineObserver.observe(item);
     });
 
-    // Project cards animation
     const projectObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, index) => {
             if (entry.isIntersecting) {
@@ -136,19 +121,13 @@ window.addEventListener('load', function() {
         projectObserver.observe(card);
     });
 
-    // ===========================================
-    // BARRAS DE PROGRESO
-    // ===========================================
-    
     const allBars = document.querySelectorAll('.skill-progress');
     console.log('📊 Barras encontradas:', allBars.length);
     
-    // Inicializar todas las barras en 0
     allBars.forEach((bar, index) => {
         bar.style.width = '0%';
     });
 
-    // Usar IntersectionObserver para las barras
     let barsAnimated = false;
     
     const skillsObserver = new IntersectionObserver((entries) => {
@@ -157,7 +136,6 @@ window.addEventListener('load', function() {
                 barsAnimated = true;
                 console.log('🎯 Sección de skills visible, animando barras...');
                 
-                // Pequeño delay para que la sección termine de aparecer
                 setTimeout(() => {
                     allBars.forEach((bar, index) => {
                         const progress = bar.getAttribute('data-progress');
@@ -168,7 +146,6 @@ window.addEventListener('load', function() {
                     });
                 }, 300);
                 
-                // Dejar de observar después de animar
                 skillsObserver.unobserve(entry.target);
             }
         });
@@ -179,10 +156,6 @@ window.addEventListener('load', function() {
         skillsObserver.observe(skillsSection);
     }
 
-    // ===========================================
-    // SCROLL INDICATOR
-    // ===========================================
-    
     const scrollIndicator = document.querySelector('.scroll-indicator');
     if (scrollIndicator) {
         scrollIndicator.addEventListener('click', () => {
@@ -201,10 +174,6 @@ window.addEventListener('load', function() {
         });
     }
 
-    // ===========================================
-    // PARALLAX HERO
-    // ===========================================
-    
     const heroBackground = document.querySelector('.hero-background');
     if (heroBackground) {
         window.addEventListener('scroll', () => {
@@ -215,19 +184,20 @@ window.addEventListener('load', function() {
         });
     }
 
-    // ===========================================
-    // FADE IN DE LA PÁGINA
-    // ===========================================
-    
     document.body.style.opacity = '0';
     setTimeout(() => {
         document.body.style.transition = 'opacity 0.5s ease-in';
         document.body.style.opacity = '1';
     }, 100);
 
-    // ===========================================
-    // LOGS
-    // ===========================================
+    window.downloadCV = function() {
+        const link = document.createElement('a');
+        link.href = 'CV_Bryan_Domínguez.pdf';
+        link.download = 'CV_Bryan_Domínguez.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
     
     console.log('🚀 CV de Bryan Domínguez - Desarrollador Full Stack');
     console.log('💼 ¿Buscas un desarrollador? ¡Contáctame!');
